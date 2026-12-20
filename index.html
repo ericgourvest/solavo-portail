@@ -231,13 +231,13 @@ function afficher({ contenu: c, fichiers }) {
 function demanderCode(paquet, lien) {
   $("contenu").innerHTML = `<div class="carte centre"><h2>Code d'accès</h2>
     <div class="vide">Saisissez le code que le cabinet vous a communiqué.</div>
-    <form id="formulaire"><input id="code" inputmode="numeric" autocomplete="one-time-code" autofocus>
+    <form id="formulaire"><input id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" autofocus>
     <div class="erreur" id="erreur"></div><button class="principal" type="submit">Ouvrir</button></form></div>`;
   $("formulaire").addEventListener("submit", async (e) => {
     e.preventDefault();
     $("erreur").textContent = "Vérification…";
     try {
-      afficher(await dechiffrer(paquet, lien.cle, $("code").value.trim()));
+      afficher(await dechiffrer(paquet, lien.cle, $("code").value.toUpperCase().replace(/[^A-Z0-9]/g, "")));
     } catch {
       $("erreur").textContent = "Code incorrect.";
     }
